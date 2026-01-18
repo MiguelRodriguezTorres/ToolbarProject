@@ -8,14 +8,33 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var isPresenting: Bool = false
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            Text("Intial View")
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) { // .navigationBarLeading is depricating use topBarLeading
+                        Button(action: {
+                            isPresenting = true
+                        }, label: {
+                            Image(systemName: "gear")
+                        })
+                    }
+                }
+                .sheet(isPresented: $isPresenting) {
+                    NavigationStack {
+                        Text("Settings Page")
+                            .toolbar {
+                                ToolbarItem {
+                                    Button("Save") {
+                                        isPresenting = false // added by Miguel
+                                    }
+                                }
+                            }
+                    }
+                }
         }
-        .padding()
     }
 }
 
